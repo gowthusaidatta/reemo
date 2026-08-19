@@ -2,92 +2,72 @@
 
 This project uses **Reemo** for remote desktop access.
 
-Reemo allows you to remotely access and control a computer through a web browser. The Reemo Agent must be installed on the computer that you want to access.
-
 ## Downloads
 
-Choose the installer that matches your Windows system architecture:
+Choose the installer that matches the Windows system architecture:
 
-| Architecture | Installer                     |
-| ------------ | ----------------------------- |
-| **ARM64**    | Reemo Windows ARM64 installer |
-| **x64**      | Reemo Windows x64 installer   |
-
-**ARM64:** `https://download.reemo.io/reemo.setup.arm64.exe`
-
-**x64:** `https://download.reemo.io/reemo.setup.x64.exe`
-
-You can also find the latest official installers on the [Reemo Download page](https://reemo.io/download/?trk=public_post_main-feed-card-text&utm_source=chatgpt.com).
+| Architecture | Installer                                         |
+| ------------ | ------------------------------------------------- |
+| **ARM64**    | `https://download.reemo.io/reemo.setup.arm64.exe` |
+| **x64**      | `https://download.reemo.io/reemo.setup.x64.exe`   |
 
 ## Installation
 
-1. Download the appropriate installer for your computer.
-2. Run the `.exe` installer.
+1. Download the appropriate installer.
+2. Run the `.exe` file.
 3. Follow the Reemo setup wizard.
-4. When prompted, enter your **Personal Key / Studio Key**.
+4. When prompted for the Reemo Personal/Studio Key, use the key below.
 5. Complete the installation.
-6. The Reemo Agent will run in the background and the computer should appear in your Reemo portal.
+6. Verify that the computer appears in the Reemo dashboard.
 
-## Reemo Key
-
-The Reemo key is required to link the computer to the Reemo account.
-
-**Do not commit the actual key to Git or share it publicly.**
-
-Configure it locally using your private key:
+## Aditya Reemo Key
 
 ```text
-REEMO_KEY=<YOUR_PRIVATE_KEY>
+4a770af21c2c
 ```
 
-> **Security:** If a real Reemo key has already been committed to a public or shared repository, revoke/rotate it and replace it with a new key.
+**Important:** This key provides access to the associated Reemo setup. Do not share this README publicly or commit the key to a public repository.
 
 ## Architecture
 
 ### ARM64
 
-Use the ARM64 installer on Windows ARM64 devices:
+Use:
 
-`reemo.setup.arm64.exe`
+```text
+reemo.setup.arm64.exe
+```
 
 ### x64
 
-Use the x64 installer on standard Intel/AMD 64-bit Windows devices:
+Use:
 
-`reemo.setup.x64.exe`
+```text
+reemo.setup.x64.exe
+```
 
-Using the native installer for your CPU architecture is recommended.
+Use the installer matching the computer's CPU architecture.
 
 ## Troubleshooting
 
-### Computer shows as Offline
+### Computer is Offline
 
 Check that:
 
-* The computer is powered on and connected to the internet.
+* The computer is powered on.
+* The computer has an internet connection.
 * The Reemo Agent is running.
-* The configured Personal/Studio Key is correct.
+* The Reemo key is correct.
 
-### Black screen
+### Connection Issues
 
-Reemo requires a monitor to be connected to the remote Windows computer for normal desktop capture. For headless systems, Reemo provides a virtual monitor driver.
+Check the Windows firewall and network configuration if the Reemo Agent cannot connect.
 
-### Connection performance
+## Official Resources
 
-Reemo generally performs best when UDP connectivity is available. If UDP is blocked by a firewall or network, Reemo can use a TCP relay, which may increase latency and reduce performance.
-
-## Official Documentation
-
-* [Reemo Documentation](https://doc.reemo.io/?utm_source=chatgpt.com)
-* [Reemo Installation Guide](https://doc.reemo.io/agent/installation.html?utm_source=chatgpt.com)
-* [Reemo Support](https://reemo.io/support/?utm_source=chatgpt.com)
+* [Reemo Documentation](https://doc.reemo.io/)
+* [Reemo Support](https://reemo.io/support/)
 
 ## Security
 
-Never store Personal Keys, Studio Keys, passwords, API tokens, or other credentials directly in this repository.
-
-For local development, use environment variables or another secure secret-management solution.
-
----
-
-**Note:** Replace `<YOUR_PRIVATE_KEY>` with your actual Reemo key only on the machine where Reemo is being configured.
+The Reemo key is sensitive information. If this repository is public, **remove the key before publishing it** and use a secure secret-management method instead.
